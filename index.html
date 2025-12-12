@@ -1,51 +1,153 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday!</title>
-    <style>
-        body {
-            font-family: "Poppins", sans-serif;
-            text-align: center;
-            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-            color: #333;
-            padding: 40px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narez Birthday</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0a0a0f;
+        font-family: "Poppins", sans-serif;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    .container {
+        text-align: center;
+        margin-top: 70px;
+        padding: 20px;
+        animation: fadeIn 2s ease forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    .glow-text {
+        font-size: 32px;
+        font-weight: 700;
+        color: #7aa8ff;
+        text-shadow: 0 0 10px #7aa8ff, 0 0 20px #4f6bd6;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.6;
+        margin: 10px 0;
+    }
+
+    /* heart animation */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        left: 50%;
+        width: 16px;
+        height: 16px;
+        background: #ff8bd1;
+        transform: rotate(45deg);
+        animation: rise 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    .heart:before,
+    .heart:after {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        background: #ff8bd1;
+        border-radius: 50%;
+    }
+
+    .heart:before {
+        top: -8px;
+        left: 0;
+    }
+
+    .heart:after {
+        left: -8px;
+        top: 0;
+    }
+
+    @keyframes rise {
+        0% {
+            transform: translateX(0) translateY(0) rotate(45deg);
+            opacity: 0.8;
         }
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            max-width: 350px;
-            margin: auto;
+        100% {
+            transform: translateX(-50px) translateY(-800px) rotate(45deg);
+            opacity: 0;
         }
-        h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-        .emoji {
-            font-size: 50px;
-            margin-bottom: 15px;
-        }
-        .name {
-            font-weight: bold;
-            color: #ff5e7e;
-        }
-    </style>
+    }
+
+    /* Dana button */
+    .btn {
+        display: inline-block;
+        margin-top: 35px;
+        padding: 12px 25px;
+        background: linear-gradient(45deg, #3a60ff, #9747ff);
+        color: #fff;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 18px;
+        box-shadow: 0 0 15px #6a80ff;
+        transition: 0.2s;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px #8aa0ff;
+    }
+</style>
 </head>
+
 <body>
 
-    <div class="card">
-        <div class="emoji">🎉🎂✨</div>
-        <h1>Happy Birthday <span class="name" id="nama"></span>!</h1>
-        <p>Semoga di umur baru ini kamu selalu bahagia, sehat, dan dikelilingi hal-hal baik! 💖</p>
-    </div>
+<!-- floating hearts -->
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 400);
+</script>
 
-    <script>
-        const nama = new URLSearchParams(window.location.search).get("to");
-        document.getElementById("nama").textContent = nama || "You";
-    </script>
+<div class="container">
+    <div class="glow-text">NAREZZZ HABEDEEEE!! 🎉💙</div>
+
+    <p>camat nambah umur babangkuu~</p>
+    <p>semoga awet muda terus yaaa 😭✨</p>
+
+    <p style="margin-top:25px;"><b>TETEP JADI CAKEP PLEASE.</b></p>
+    <p>soalnya kamu tuh cakepnya gak ngotak,</p>
+    <p>kok makin tua <i>makin upgrade</i> sih?? 😭🔥</p>
+
+    <p style="margin-top:20px;">tambah umur, tambah vibe,</p>
+    <p>tambah charm,</p>
+    <p>tambah bikin aku speechless sumpah 😭💙</p>
+
+    <p style="margin-top:35px; font-size:17px; opacity:0.8;">
+        Nih… ada sesuatu buat kamu 🤏😔💙  
+    </p>
+
+    <a href="https://link.dana.id/danakaget?c=ssglgaqfs&r=jC5M4a&orderId=20251212101214559115010300166367253101326" class="btn">
+        Ambil hadiahnya 🎁
+    </a>
+
+    <div style="margin-top:40px; opacity:0.7;">
+        <p>🎵 NMIXX – Cool Rainbow (tap untuk play)</p>
+        <iframe width="0" height="0" src="https://www.youtube.com/embed/xLS1walT0_Y" frameborder="0"></iframe>
+    </div>
+</div>
 
 </body>
 </html>
